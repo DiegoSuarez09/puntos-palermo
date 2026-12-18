@@ -1,0 +1,119 @@
+/* Puntos Palermo: colores de la marca (rojo #fe0000, azul #0000fe, amarillo #ffff01) */
+:root{color-scheme:light dark;--g1:#0000fe;--g2:#316eff;--card:#fff;--ink:#0b0b1f;--mute:#55597a;--line:#dcdff0;--soft:#f1f3ff;--blue:#0000fe;--sel:#e6ebff;--red:#e60000;--yel:#ffff01;--bubble:#dcf8c6}
+@media (prefers-color-scheme:dark){:root{--g1:#00005e;--g2:#0b1d9c;--card:#0c0e33;--ink:#eef0ff;--mute:#a9addb;--line:#2a2f6b;--soft:#161b52;--blue:#8ea2ff;--sel:#1d2470;--bubble:#1f4d2b}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{overflow-x:clip}
+body{background:var(--g2);background-image:linear-gradient(180deg,var(--g1),var(--g2));background-attachment:scroll;min-height:100vh;color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Antonio,"Arial Narrow",Impact,sans-serif;font-style:italic;text-transform:uppercase;line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:24px}
+.out{color:#fff;text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 3px 0 #000}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 12px 30px #00003a55}
+button,.btn{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:0;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd000;outline-offset:2px}
+input,select{font:16px Barlow,system-ui,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+label{display:block;font-weight:600;margin:12px 0 4px}
+.mute{color:var(--mute)}.sm{font-size:14px}.b{font-weight:600}.center{text-align:center}.mt{margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sb{justify-content:space-between}
+.full{width:100%}.mini{min-height:40px;padding:8px 12px}
+.link{background:none;color:inherit;text-decoration:underline;padding:0 6px;border:0}
+.err{color:#e60000;font-weight:600;min-height:1.2em;margin:6px 0}
+.lbl{font-size:30px;margin:22px 0 12px}
+
+/* franja con el nombre de la marca */
+.strip{background:#fff;color:#000}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;flex-wrap:wrap}
+.logo{font:700 italic clamp(22px,4vw,30px)/1 Antonio,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;display:flex;gap:.22em;flex-wrap:wrap;text-decoration:none;text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 2px 0 #000}
+.logo .n{color:#ffff01}.logo .p{color:#fe0000}.logo .r{color:#0000fe}
+.strip a:not(.logo){color:#0000fe;font-weight:600}
+.strip .ghost{background:#f1f3ff;color:#000;border-color:#dcdff0}
+
+/* íconos de premios */
+.ico svg{width:52px;height:52px;background:#f1f3ff;border-radius:12px;padding:5px;display:block}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:#000;color:#fff;font-weight:600;padding:12px 18px;border-radius:12px;box-shadow:0 0 0 2px #ffff01;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- celular del cliente ---------- */
+.cli .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--card);display:flex;flex-direction:column}
+.cli #app{flex:1;display:flex;flex-direction:column}
+.hero-c{background:linear-gradient(160deg,#0000fe,#316eff);color:#fff;padding:24px 20px 22px}
+.hero-c h1{font-size:46px;margin:6px 0 8px}
+.hero-c p{margin:0}
+.ptop{background:linear-gradient(160deg,#0000fe,#316eff);color:#fff;padding:16px 20px 20px}
+.ptop .link{color:#fff}
+.pts{font:700 italic 72px/1 Antonio,"Arial Narrow",Impact,sans-serif;color:#ffff01;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 4px 0 #000;margin-top:6px}
+.prog{height:10px;background:#ffffff40;border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.prog i{display:block;height:100%;background:#ffff01;border-radius:9px}
+.ph{padding:16px 20px 26px}
+.prize{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chip{margin:12px 20px 0;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+.flash{margin:12px 20px 0;background:#ffff01;color:#000;font-weight:700;padding:10px 14px;border-radius:12px}
+.mov{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.neg{color:#e60000}
+.ticket{border:3px dashed #e60000;border-radius:16px;padding:18px;margin:12px 0;display:grid;gap:4px}
+.code{font:700 italic 60px/1 Antonio,"Arial Narrow",Impact,sans-serif;color:var(--blue);letter-spacing:.06em}
+.mid{margin:auto 0;padding:24px 20px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+
+/* ---------- caja ---------- */
+.cgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.count{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:15px;background:#e60000;color:#fff;font:700 16px Barlow,sans-serif;font-style:normal;vertical-align:3px;margin-left:8px}
+.who{width:100%;justify-content:space-between;background:var(--soft);color:var(--ink);border:2px solid var(--line);margin-bottom:8px}
+.who[aria-pressed=true]{border-color:var(--blue);background:var(--sel)}
+.who span:last-child{font-weight:700;color:var(--blue)}
+.sel{background:var(--soft);border-radius:16px;padding:16px}
+.sel h3{font-size:32px;margin:0}
+.amtw{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding-left:12px}
+.amtw span{font:700 26px Barlow,sans-serif}
+.amtw input{border:0;font:700 28px Barlow,sans-serif;min-height:56px;padding-left:2px}
+.amtw:focus-within{outline:3px solid #ffd000;outline-offset:2px}.amtw input:focus-visible{outline:0}
+.gain{font-weight:700;font-size:18px;margin:12px 0}.gain b{color:#e60000}
+.pend{border:2px dashed #e60000;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;border-top:2px solid var(--line);padding-top:14px}
+.today b{display:block;font:700 italic 38px/1 Antonio,"Arial Narrow",Impact,sans-serif;color:var(--blue)}
+.today span{font-size:14px;color:var(--mute)}
+
+/* ---------- panel ---------- */
+.pgrid{display:grid;gap:26px}
+@media(min-width:1000px){.pgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:10px;margin-bottom:16px}
+.kpi button{background:var(--soft);color:var(--ink);flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border:2px solid transparent;text-align:left}
+.kpi button[aria-pressed=true]{border-color:var(--blue)}
+.kpi b{font:700 italic 40px/1 Antonio,"Arial Narrow",Impact,sans-serif;color:var(--blue)}
+.kpi .hot b{color:#e60000}
+.kpi span{font-size:14px;font-weight:600}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--line);padding:8px 6px}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td button{min-height:40px;padding:6px 12px;font-size:15px}
+.seg{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;margin:2px 4px 2px 0}
+.s-rec{background:#0000fe;color:#fff}.s-new{background:#316eff;color:#fff}.s-risk{background:#ffff01;color:#000}.s-gone{background:#e60000;color:#fff}.s-bd{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.drawer{background:var(--soft);border:2px solid var(--blue);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.bubble{background:var(--bubble);color:var(--ink);border-radius:14px 14px 14px 4px;padding:12px 14px;margin:10px 0;max-width:60ch}
+.danger{background:none;color:#e60000;border:2px solid #e60000}
+.cfg h2{margin-top:22px}.cfg h2:first-child{margin-top:0}
+.prz{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.prz .ico svg{width:44px;height:44px;padding:4px}
+.prz .f{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px}
+.prz .f2{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.prz .f2 select{width:auto;min-height:36px;padding:4px 8px;font-size:15px}
+.on{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:400;margin:0}
+.on input{width:20px;min-height:20px;height:20px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+/* ---------- cartel para imprimir ---------- */
+.cartel{max-width:620px;margin:24px auto;background:linear-gradient(180deg,#0000fe,#316eff);color:#fff;border-radius:28px;padding:36px 32px 30px;text-align:center;box-shadow:0 18px 40px #00002a88}
+.cartel .logo{justify-content:center;background:#fff;border-radius:14px;padding:12px;margin-bottom:22px}
+.cartel h1{font-size:72px;margin:0 0 6px}
+.cartel p{font-size:20px;margin:0 0 18px}
+.cartel .qr{background:#fff;border-radius:22px;padding:18px;width:min(360px,80%);margin:0 auto 18px;box-shadow:0 0 0 6px #ffff01}
+.cartel .qr img{display:block;width:100%}
+.cartel .pie{font-weight:600;font-size:17px}
+@media print{body{background:#fff}.noprint{display:none!important}.cartel{box-shadow:none;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

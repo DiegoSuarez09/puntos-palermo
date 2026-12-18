@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0000fe">
+<title>Panel · Puntos Palermo</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css?v=1">
+</head>
+<body>
+<header class="strip"><div class="wrap">
+  <span class="logo" aria-label="Nuevo Palermo Repuestos"><span class="n">Nuevo</span><span class="p">Palermo</span><span class="r">Repuestos</span></span>
+  <div class="row"><a href="/caja">Caja</a><a href="/cartel">Cartel del QR</a><button class="ghost mini" id="logout">Salir</button></div>
+</div></header>
+<main class="wrap" style="padding-bottom:36px">
+  <div class="row sb"><h1 class="out lbl">Panel</h1><button class="ghost" id="reload" style="background:#ffffff26;color:#fff;border-color:#ffffff66">Actualizar</button></div>
+  <div class="card"><div class="pgrid">
+    <div>
+      <div class="kpi" id="kpi"></div>
+      <div id="drawer"></div>
+      <table class="stack"><thead><tr><th>Cliente</th><th>Última visita</th><th>Visitas</th><th>Puntos</th><th>Estado</th><th></th></tr></thead><tbody id="filas"></tbody></table>
+      <p class="sm mute">Nuevo: una sola visita. Recurrente: volvió en los últimos 45 días. En riesgo: entre 46 y 90 días sin comprar. No volvió: más de 90.</p>
+    </div>
+    <aside>
+      <form id="f-cfg" novalidate>
+        <h2>Cómo se suman</h2>
+        <label for="ppp">Pesos por punto</label><input id="ppp" type="number" min="1" step="1">
+        <p class="sm mute" id="ej" style="margin:6px 0 0"></p>
+        <label for="bien">Puntos de bienvenida</label><input id="bien" type="number" min="0">
+        <label for="reg">Regalo de cumpleaños y de “te extrañamos”</label><input id="reg" type="number" min="0">
+        <button class="mt full">Guardar</button>
+        <p class="sm mute">Al cliente no se le muestra cuántos pesos vale un punto: solo “sumás puntos con cada compra”.</p>
+      </form>
+      <h2 class="mt">Premios</h2>
+      <div id="premios"></div>
+      <form id="f-prem" novalidate class="sel mt">
+        <b>Agregar premio</b>
+        <label for="np-n">Nombre</label><input id="np-n" maxlength="60">
+        <div class="row" style="align-items:end">
+          <div style="flex:1"><label for="np-p">Puntos</label><input id="np-p" type="number" min="1"></div>
+          <div style="flex:1"><label for="np-i">Dibujo</label><select id="np-i"></select></div>
+        </div>
+        <button class="mt full">Agregar</button>
+      </form>
+    </aside>
+  </div></div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="/static/app.js?v=1"></script>
+<script src="/static/panel.js?v=1"></script>
+</body>
+</html>

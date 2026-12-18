@@ -1,0 +1,20 @@
+[Unit]
+Description=Puntos Palermo (FastAPI)
+After=network.target
+
+[Service]
+User=puntos
+Group=puntos
+WorkingDirectory=/opt/puntos-palermo
+EnvironmentFile=/opt/puntos-palermo/.env
+# Un solo proceso: SQLite y el límite de intentos en memoria lo necesitan así.
+ExecStart=/opt/puntos-palermo/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8010 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

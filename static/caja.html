@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0000fe">
+<title>Caja · Puntos Palermo</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css?v=1">
+</head>
+<body>
+<header class="strip"><div class="wrap">
+  <span class="logo" aria-label="Nuevo Palermo Repuestos"><span class="n">Nuevo</span><span class="p">Palermo</span><span class="r">Repuestos</span></span>
+  <div class="row"><span class="sm b" id="who"></span><a href="/panel" id="ir-panel" hidden>Panel</a><button class="ghost mini" id="logout">Salir</button></div>
+</div></header>
+<main class="wrap" style="padding-bottom:36px">
+  <h1 class="out lbl">Caja</h1>
+  <div class="card">
+    <div class="cgrid">
+      <div>
+        <h2>En el mostrador<span class="count" id="cnt">0</span></h2>
+        <div id="most"><p class="mute">Cargando…</p></div>
+        <label for="q" class="sm mute" style="font-weight:500">¿No escaneó? Buscalo por nombre o teléfono</label>
+        <input id="q" autocomplete="off" placeholder="Ej.: Lucía o 555012">
+        <div id="res" style="margin-top:8px"></div>
+      </div>
+      <div id="venta"></div>
+    </div>
+    <div id="pend"></div>
+    <div class="today" id="hoy"></div>
+  </div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js?v=1"></script>
+<script src="/static/caja.js?v=1"></script>
+</body>
+</html>

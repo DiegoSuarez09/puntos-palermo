@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0000fe">
+<title>Entrar · Puntos Palermo</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css?v=1">
+</head>
+<body>
+<header class="strip"><div class="wrap"><span class="logo" aria-label="Nuevo Palermo Repuestos"><span class="n">Nuevo</span><span class="p">Palermo</span><span class="r">Repuestos</span></span></div></header>
+<main class="wrap" style="max-width:460px">
+  <h1 class="out lbl">Caja y panel</h1>
+  <form class="card" id="f-login" novalidate>
+    <label for="nombre" style="margin-top:0">Usuario</label><input id="nombre" autocomplete="username" autocapitalize="none">
+    <label for="pin">PIN o contraseña</label><input id="pin" type="password" autocomplete="current-password">
+    <p class="err" id="err"></p>
+    <button class="full">Entrar</button>
+  </form>
+</main>
+<script src="/static/app.js?v=1"></script>
+<script>
+{
+  const next = new URLSearchParams(location.search).get('next') || '';
+  const destino = r => /^\/(?!\/)/.test(next) ? next : (r === 'admin' ? '/panel' : '/caja');
+  $('#f-login').addEventListener('submit', async e => {
+    e.preventDefault(); $('#err').textContent = '';
+    try { const u = await api('/api/login', {body: {nombre: $('#nombre').value, pin: $('#pin').value}}); location.href = destino(u.rol); }
+    catch (err) { $('#err').textContent = err.message; }
+  });
+  $('#nombre').focus();
+}
+</script>
+</body>
+</html>
